@@ -1,0 +1,22 @@
+// Core user table storing all user accounts.
+model User {
+  id        String    @id @default(uuid()) @map("id") @db.Uuid
+  username  String    @unique @map("username")
+  name      String    @map("name")
+  bio       String?   @map("bio")
+  avatarUrl String?   @map("avatar_url")
+  email     String    @unique @map("email")
+  role      String    @default("user") @map("role")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @map("updated_at")
+
+  // relations
+  profile         UserProfile?
+  meals           Meal[]
+  dietSuggestions DietSuggestion[]
+  sessions        Session[]
+  workoutLogs     WorkoutLog[]
+  sleepCycles     SleepCycle[]
+
+  @@map("users")
+}
